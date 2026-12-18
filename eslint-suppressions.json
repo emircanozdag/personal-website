@@ -1,0 +1,77 @@
+{
+  "src/components/Character/Scene.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 1
+    },
+    "prefer-const": {
+      "count": 4
+    }
+  },
+  "src/components/Character/utils/animationUtils.ts": {
+    "prefer-const": {
+      "count": 3
+    }
+  },
+  "src/components/Character/utils/character.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    },
+    "no-async-promise-executor": {
+      "count": 1
+    }
+  },
+  "src/components/Character/utils/lighting.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    }
+  },
+  "src/components/Character/utils/mouseUtils.ts": {
+    "prefer-const": {
+      "count": 2
+    }
+  },
+  "src/components/Character/utils/resizeUtils.ts": {
+    "prefer-const": {
+      "count": 1
+    }
+  },
+  "src/components/Contact.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/components/Loading.tsx": {
+    "prefer-const": {
+      "count": 1
+    }
+  },
+  "src/components/Work.tsx": {
+    "prefer-const": {
+      "count": 2
+    }
+  },
+  "src/components/utils/GsapScroll.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 4
+    },
+    "prefer-const": {
+      "count": 1
+    }
+  },
+  "src/components/utils/initialFX.ts": {
+    "no-var": {
+      "count": 1
+    }
+  },
+  "src/utils/textSplitter.ts": {
+    "@typescript-eslint/no-unsafe-function-type": {
+      "count": 1
+    },
+    "prefer-const": {
+      "count": 1
+    }
+  }
+}
