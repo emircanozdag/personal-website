@@ -1,12 +1,28 @@
 import { test, expect, type Page } from "@playwright/test";
 test.setTimeout(120000);
+// Raw touch events instead of Input.synthesizeScrollGesture, which never scrolled on the Linux CI runner
 const swipe = async (page: Page) => {
   const c = await page.context().newCDPSession(page);
+  await page.evaluate(() => {
+    const w = window as unknown as { touchMoves: number };
+    w.touchMoves = 0;
+    window.addEventListener("touchmove", () => w.touchMoves++, { capture: true, passive: true });
+  });
   for (let i = 0; i < 3; i++) {
-    await c.send("Input.synthesizeScrollGesture", { x: 200, y: 600, yDistance: -500, speed: 1500, gestureSourceType: "touch" });
+    await c.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: 200, y: 600 }] });
+    for (let y = 575; y >= 100; y -= 25) {
+      await c.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: 200, y }] });
+      await page.waitForTimeout(16);
+    }
+    await c.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
   }
   await page.waitForTimeout(1000);
-  return page.evaluate(() => ({ y: scrollY, h: document.documentElement.scrollHeight, bodyOv: getComputedStyle(document.body).overflowY }));
+  return page.evaluate(() => ({
+    y: scrollY,
+    h: document.documentElement.scrollHeight,
+    bodyOv: getComputedStyle(document.body).overflowY,
+    touchMoves: (window as unknown as { touchMoves: number }).touchMoves,
+  }));
 };
 for (const missing of [false, true]) {
   test(`mobile scroll (initialFX ${missing ? "missing" : "ok"})`, async ({ page }, info) => {
